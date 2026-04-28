@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV — Khaldoun Yassine </title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:  #1a3a5c;
+      --text:  #1c1c1c;
+      --muted: #555;
+      --light: #888;
+      --rule:  #c8c8c8;
+    }
+
+    html { background: #e0e0e0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      background: #fff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      padding: 13mm 15mm 12mm;
+      box-shadow: 0 2px 24px rgba(0,0,0,.18);
+    }
+
+    /* EN-TÊTE */
+    header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border-bottom: 1.5px solid var(--blue);
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+    }
+    .h-photo {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+    .h-name {
+      font-family: 'Source Serif 4', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: -.3px;
+      line-height: 1;
+    }
+    .h-title {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .h-contact {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* PROFIL */
+    .profil {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 2px solid var(--blue);
+    }
+
+    /* LAYOUT */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 66mm;
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* SECTIONS */
+    section { margin-bottom: 10px; }
+    .sec-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--blue);
+      border-bottom: .75px solid var(--rule);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+
+    .item { margin-bottom: 8px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .item-title { font-weight: 600; font-size: 13px; }
+    .item-date  { font-size: 11px; color: var(--light); white-space: nowrap; flex-shrink: 0; }
+    .item-sub   { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 3px; }
+
+    ul.bullets { list-style: none; margin-top: 3px; }
+    ul.bullets li {
+      padding-left: 12px;
+      position: relative;
+      font-size: 12px;
+      color: #3a3a3a;
+      margin-bottom: 2px;
+    }
+    ul.bullets li::before { content: '–'; position: absolute; left: 0; color: var(--light); }
+
+    /* SIDEBAR */
+    .side-block { margin-bottom: 10px; }
+    .side-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--blue);
+      border-bottom: .75px solid var(--rule);
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .skill-dots { display: flex; gap: 3px; flex-shrink: 0; }
+    .sd { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+    .sd.on { background: var(--blue); }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .lang-name { font-weight: 600; }
+    .lang-lv   { color: var(--muted); font-style: italic; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      border: 1px solid var(--rule);
+      padding: 2px 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* PRINT */
+    @media print {
+      html { background: white; }
+      body { margin: 0; box-shadow: none; font-size: 9.5pt; }
+      .h-name { font-size: 22pt; }
+      .h-title, .h-contact, .profil { font-size: 8.5pt; }
+      .sec-title, .side-title { font-size: 8pt; }
+      .item-title { font-size: 9pt; }
+      .item-date, .item-sub, ul.bullets li, .skill-row, .lang-row { font-size: 8pt; }
+      .tag { font-size: 7.5pt; }
+      .print-btn { display: none; }
+    }
+
+    .print-btn {
+      display: block;
+      width: 210mm;
+      margin: 10px auto 0;
+      padding: 10px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: .85;
+      transition: opacity .2s;
+    }
+    .print-btn:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="photopersonnelle.jpg" alt="Photo Yassine Khaldoun" class="h-photo"/>
+  <div>
+    <div class="h-name">Yassine Khaldoun
+    </div>
+    <div class="h-title">Élève-ingénieur 1<sup>re</sup> année — Mines Paris · PSL &nbsp;|&nbsp; Recherche stage de recherche S3/S4 </div>
+  </div>
+  <div class="h-contact">
+    07 45 91 77 84<br>
+    yassine.khaldoun@minesparis.psl.eu<br>
+    linkedin.com/in/yassine-khaldoun<br>
+    Paris 5<sup>e</sup> 
+  </div>
+</header>
+
+<p class="profil">
+  Élève-ingénieur issu de CPGE MP*, admis à Mines Paris en 2025.
+  Intérêt marqué pour la modélisation mathématique, l'optimisation et la simulation numérique.
+  Bonne maîtrise de Python et C ; curieux des méthodes de calcul scientifique et d'apprentissage automatique.
+</p>
+
+<div class="two-col">
+
+  <!-- GAUCHE -->
+  <div>
+
+    <section>
+      <div class="sec-title">Formation</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Cycle ingénieur civil des Mines</span>
+          <span class="item-date">2025 – 2028</span>
+        </div>
+        <div class="item-sub">Mines Paris – PSL, Paris 6<sup>e</sup></div>
+        <ul class="bullets">
+          <li>Tronc commun 1A : Optimisation, Analyse, Physique statistique, Mécanique des milieux continus, Informatique</li>
+          <li>Parcours envisagé : Mathématiques Appliquées &amp; Calcul Scientifique</li>
+          
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">CPGE Mathématiques-Physique — MP*</span>
+          <span class="item-date">2022 – 2024</span>
+        </div>
+        <div class="item-sub">Lycée Mohammed VI d'Excellence , Benguerir <sup>e</sup></div>
+        <ul class="bullets">
+          <li> TIPE : Optimisation du système de controle de la sustentation magnétique des trains Maglev (Python, C)</li>
+        </ul>
+      </div>
+
+      
+    </section>
+
+    <section>
+      <div class="sec-title">Expériences</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Projet "Métiers de l'Ingénieur Généraliste"</span>
+          <span class="item-date"> Novembre 2025 </span>
+        </div>
+        <div class="item-sub"> Ecole des Mines- Campus Pierre Laffite </div>
+        <ul class="bullets">
+          <li>Etude prospective sur l'électrification à quai des navires </li>
+          <li>Réalisation d'une simulation stochastique pour modéliser l'arrivée et le départ des navires du port de Toulon</li>
+          <li>Présentation des résultats devant un comité du domaine</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Répétiteur — Mathématiques et Physique</span>
+          <span class="item-date"> 2025-2026 </span>
+        </div>
+        <div class="item-sub">Cours particuliers, Paris</div>
+        <ul class="bullets">
+          <li>Suivi de lycéens et préparationnaires ; 1 admise en école d'ingénieurs</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Bénévole — Ateliers scientifiques</span>
+          <span class="item-date">sep 2025</span>
+        </div>
+        <div class="item-sub">Association Cahier Vert, Paris</div>
+        <ul class="bullets">
+          <li> Tutorat en mathématiques pour des élèves de cpge </li>
+        </ul>
+        <div class="item-sub">Mentorat LM6E </div>
+        <ul class="bullets">
+          <li> accompagnement des élèves dans leur préparation aux concours </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title">Projets</div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Programmation C- Jeu Space invaders </span>
+          <span class="item-date">Jan. 2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Réalisation d'un jeu de type "Space Invaders" en langage C, utilisant la bibliothèque graphique SDL2.</li>
+          <li>Implémentation de fonctionnalités telles que le déplacement du vaisseau, le tir de projectiles, et la gestion des collisions.</li>
+          <li>Optimisation du code pour assurer une expérience de jeu fluide et réactive.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <span class="item-title">Finaliste concours national de l'art oratoire</span>
+          <span class="item-date">2023 - Maroc</span>
+        </div>
+      <div class="item"> 
+        <div class="item-head"> 
+          <span class="item-title">Lauréat du concours national "graines philosophie"</span>
+          <span class="item-date">2023 - Maroc</span>
+        
+    </section>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div>
+
+    <div class="side-block">
+      <div class="side-title">Informatique</div>
+      <div class="skill-row"><span>Python (NumPy, pandas)</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div></div>
+      <div class="skill-row"><span>LaTeX</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div></div>
+      <div class="skill-row"><span>C / C++</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div></div>
+      <div class="skill-row"><span>HTML / CSS / JavaScript</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div></div>
+      <div class="skill-row"><span>Git / GitHub</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div></div>
+      <div class="skill-row"><span>MATLAB</span><div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div></div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-title">Langues</div>
+      <div class="lang-row"><span class="lang-name">Arabe</span><span class="lang-lv">Langue maternelle</span></div>
+
+      <div class="lang-row"><span class="lang-name">Français</span><span class="lang-lv"> courant </span></div>
+      <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-lv">B2 </span></div>
+    </div>$
+
+    <div class="side-block">
+      <div class="side-title">Activités &amp; Intérêts</div>
+      <div class="tags">
+        <span class="tag">Football</span>
+        <span class="tag">Littérature</span>
+        <span class="tag">Bénévolat scientifique</span>
+        <span class="tag">Voyage</span>
+        <span class="tag">Intelligence artificielle</span>
+        <span class="tag">machine learning</span>
+
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
